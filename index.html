@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FarmConnect</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="brand" href="#home" aria-label="FarmConnect home">
+          <span class="brand-mark">FC</span>
+          <span>FarmConnect</span>
+          <span aria-hidden="true">🌾</span>
+        </a>
+        <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#buy">Buy</a>
+          <a href="#sell">Sell</a>
+          <a href="#about">About</a>
+          <label class="language-select">
+            <span>🌐</span>
+            <select id="languageSelect" aria-label="Select language">
+              <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Telugu">Telugu</option>
+              <option value="Tamil">Tamil</option>
+              <option value="Kannada">Kannada</option>
+            </select>
+          </label>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Fresh harvests, closer markets</p>
+          <h1>FarmConnect</h1>
+          <p class="hero-text">
+            Buy and sell crops directly with nearby farmers, with live freshness, fair pricing, and local-language support built in.
+          </p>
+          <form class="search-panel" id="searchForm" role="search">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search crops, prices, or markets" aria-label="Search crops, prices, or markets" />
+            <button type="submit">Search</button>
+          </form>
+          <p class="search-status" id="searchStatus" aria-live="polite"></p>
+          <div class="hero-metrics" id="heroMetrics" aria-label="FarmConnect highlights"></div>
+        </div>
+        <div class="hero-visual" aria-label="Fresh produce marketplace preview">
+          <img
+            src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1000&q=85"
+            alt="Fresh vegetables at a farm market"
+          />
+          <div class="market-float nearby-match">
+            <span class="pulse-dot"></span>
+            Nearby match
+            <strong>Tomatoes 2.1 km</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section featured-section" aria-labelledby="featured-title">
+        <div class="section-heading">
+          <p class="eyebrow">Featured crops</p>
+          <h2 id="featured-title">Fresh supply moving today</h2>
+        </div>
+        <div class="featured-grid" id="featuredGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="section split-section" id="about">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2>Three steps from farm to buyer</h2>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span>1</span>
+            <h3>Post or search</h3>
+            <p>Farmers list produce while buyers search live nearby supply.</p>
+          </article>
+          <article class="step-card">
+            <span>2</span>
+            <h3>Match fairly</h3>
+            <p>Freshness, distance, and fair-price tags make choices clear.</p>
+          </article>
+          <article class="step-card">
+            <span>3</span>
+            <h3>Connect direct</h3>
+            <p>Contact farmers without middlemen and confirm pickup quickly.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section map-section" aria-labelledby="map-title">
+        <div class="map-copy">
+          <p class="eyebrow">Live map preview</p>
+          <h2 id="map-title">APMC market coverage</h2>
+          <p>Clickable pins show real state-level mandi coverage counts from the public mandi price source.</p>
+          <div class="map-legend">
+            <span><i class="farmer-pin"></i> High coverage states</span>
+            <span><i class="buyer-pin"></i> Regional market hubs</span>
+          </div>
+        </div>
+        <div class="map-card" id="mapCard" aria-label="Interactive map preview">
+          <div class="map-popup" id="mapPopup">Tap a pin for crop details</div>
+        </div>
+      </section>
+
+      <section class="section workspace-section">
+        <div class="form-card" id="sell">
+          <div class="section-heading compact">
+            <p class="eyebrow">Farmer section</p>
+            <h2>Upload produce</h2>
+          </div>
+          <form class="produce-form" id="produceForm">
+            <label>
+              Crop name
+              <input id="newCropName" type="text" placeholder="e.g. Tomatoes" required />
+            </label>
+            <div class="form-row">
+              <label>
+                Quantity
+                <input id="newQuantity" type="text" placeholder="250 kg" required />
+              </label>
+              <label>
+                Price
+                <input id="newPrice" type="text" placeholder="₹34/kg" required />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                Harvest date
+                <input id="newHarvestDate" type="date" required />
+              </label>
+              <label>
+                Location
+                <input id="newLocation" type="text" placeholder="Village, district" required />
+              </label>
+            </div>
+            <label class="upload-box">
+              <input id="newImage" type="file" accept="image/*" />
+              <span>Upload crop image</span>
+            </label>
+            <label>
+              Language input support
+              <textarea id="newNotes" placeholder="Type listing details in your preferred language"></textarea>
+            </label>
+            <button class="primary-action" type="submit">Post Listing</button>
+            <p class="form-status" id="formStatus" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="buyer-panel" id="buy">
+          <div class="buyer-toolbar">
+            <div>
+              <p class="eyebrow">Buyer section</p>
+              <h2>Real mandi prices</h2>
+            </div>
+            <div class="translate-controls">
+              <label class="toggle-control">
+                <input id="autoDetect" type="checkbox" checked />
+                <span></span>
+                Auto-detect
+              </label>
+            </div>
+          </div>
+          <div class="filters" aria-label="Crop filters">
+            <label>
+              Crop type
+              <select id="cropFilter">
+                <option value="all">All crops</option>
+                <option value="vegetable">Vegetables</option>
+                <option value="grain">Grains</option>
+                <option value="fruit">Fruits</option>
+              </select>
+            </label>
+            <label>
+              Price range
+              <select id="priceFilter">
+                <option>Any price</option>
+                <option>Under ₹3,000/q</option>
+                <option>₹3,000-₹7,000/q</option>
+                <option>Above ₹7,000/q</option>
+              </select>
+            </label>
+            <label>
+              Market scope
+              <select id="distanceFilter">
+                <option>All verified markets</option>
+                <option>Top movers only</option>
+                <option>Major APMC states</option>
+              </select>
+            </label>
+          </div>
+          <div class="filter-actions">
+            <button id="resetFilters" class="ghost-tool" type="button">Reset filters</button>
+            <button id="refreshPrices" class="ghost-tool" type="button">Refresh prices</button>
+            <button id="clearPosts" class="ghost-tool" type="button">Clear my posts</button>
+          </div>
+          <p class="market-status" id="marketStatus" aria-live="polite">Loading live mandi prices...</p>
+          <p class="result-status" id="resultStatus" aria-live="polite"></p>
+          <div class="crop-grid" id="cropGrid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section dashboard-section" aria-labelledby="dashboard-title">
+        <div class="section-heading">
+          <p class="eyebrow">Dashboard</p>
+          <h2 id="dashboard-title">Market pulse at a glance</h2>
+        </div>
+        <div class="dashboard-grid" id="dashboardGrid"></div>
+        <div class="source-strip" id="sourceStrip"></div>
+      </section>
+    </main>
+
+    <script src="script.js?v=4"></script>
+  </body>
+</html>
